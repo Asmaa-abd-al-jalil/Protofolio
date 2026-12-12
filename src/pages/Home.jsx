@@ -1,54 +1,33 @@
-import React from 'react'
-import { useSelector, useDispatch } from 'react-redux'
-import { increment, decrement } from '../store/slices/counterSlice'
-import axios from 'axios'
-import Cookies from 'js-cookie'
-import { Box, Typography, Button } from '@mui/material'
-import { VictoryPie } from 'victory'
-import Lottie from 'lottie-react'
-import animationData from '../assets/lottie-sample.json'
-import { FaReact } from 'react-icons/fa'
+import { Container, Typography, Grid, Box } from '@mui/material';
+import ProjectCard from '../../components/ProjectCard';
 
-export default function Home(){
-  const count = useSelector(state => state.counter.value)
-  const dispatch = useDispatch()
-
-  // example axios call (placeholder)
-  const fetchExample = async () => {
-    try {
-      const res = await axios.get('https://jsonplaceholder.typicode.com/todos/1')
-      alert('Fetched: ' + JSON.stringify(res.data))
-    } catch(e){
-      console.error(e)
-      alert('Axios request failed (CORS may block in local file).')
-    }
-  }
-
-  // cookies example
-  const saveCookie = () => {
-    Cookies.set('my-demo-cookie', 'hello', { expires: 1 })
-    alert('Cookie set: ' + Cookies.get('my-demo-cookie'))
-  }
-
+export default function Home() {
   return (
-    <Box>
-      <Typography variant="h4" gutterBottom>Home</Typography>
-      <Typography>Redux counter: {count}</Typography>
-      <Button variant="contained" sx={{ mr:1 }} onClick={() => dispatch(increment())}>Increment</Button>
-      <Button variant="outlined" sx={{ mr:1 }} onClick={() => dispatch(decrement())}>Decrement</Button>
-      <Button sx={{ mr:1 }} onClick={fetchExample}>Axios GET</Button>
-      <Button sx={{ mr:1 }} onClick={saveCookie}>Set Cookie</Button>
-      <Box sx={{ mt:3, maxWidth: 400 }}>
-        <Typography variant="h6">Victory Pie (sample)</Typography>
-        <VictoryPie data={[{ x: 'A', y: 35 }, { x: 'B', y: 40 }, { x: 'C', y: 25 }]} />
+    <Container maxWidth="lg" sx={{ mt: 8 }}>
+      <Box sx={{ textAlign: 'center', mb: 8 }}>
+        <Typography variant="h3" gutterBottom>Asmaa Abd Al-Jalil</Typography>
+        <Typography variant="h5" color="text.secondary">
+          Backend Software Engineer | Laravel & Odoo Specialist
+        </Typography>
       </Box>
-      <Box sx={{ mt:3, width: 200 }}>
-        <Typography variant="h6">Lottie (sample)</Typography>
-        <Lottie animationData={animationData} loop={true} />
-      </Box>
-      <Box sx={{ mt:3 }}>
-        <Typography>React icon sample: <FaReact size={24} /></Typography>
-      </Box>
-    </Box>
-  )
+
+      <Typography variant="h4" sx={{ mb: 4 }}>Featured Projects</Typography>
+      <Grid container spacing={3}>
+        <Grid item xs={12} md={6}>
+          <ProjectCard 
+            title="Smart Hospital ERP" 
+            description="نظام متكامل لإدارة المستشفيات باستخدام Odoo 19، يركز على أتمتة تدفقات العمل الطبية."
+            tags={['Odoo', 'Python', 'XML', 'ACL']}
+          />
+        </Grid>
+        <Grid item xs={12} md={6}>
+          <ProjectCard 
+            title="School Management System" 
+            description="نظام متعدد المستأجرين (Multi-tenant) لإدارة المدارس مع هيكلية Modular Monolith."
+            tags={['Laravel', 'MySQL', 'Architecture']}
+          />
+        </Grid>
+      </Grid>
+    </Container>
+  );
 }
